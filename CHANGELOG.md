@@ -1,4 +1,7 @@
 # MOVEX Change Data Capture: Release notes
+## Upcoming release
+- Update of Gem websocket-driver to version 0.9.2-java
+
 ## 2026-11-23 1.13.10
 - Security/tooling update (Brakeman config)
 
