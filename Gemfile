@@ -1,9 +1,9 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-# According to JRuby-Version (movex-cdc/.ruby-version) 4.0.0. since JRuby 10.1.0.0
-# ruby '3.4.5'
-ruby '4.0.0'
+# According to JRuby-Version (movex-cdc/.ruby-version) 4.0.9. since JRuby 10.1.3.1
+# ruby '4.0.0'
+ruby '4.0.9'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 # see: https://rubygems.org/gems/rails/versions
 # gem 'rails', '8.0.5.1'
