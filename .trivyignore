@@ -1,1 +1,6 @@
 # possible vulnerabilities to ignore
+
+# JDBC-Adapter is used for SQLite only, so CVEs for H2, PostgreSQL, MySQL can be ignored
+CVE-2021-42392
+CVE-2022-23221
+CVE-2022-41853
