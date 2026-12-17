@@ -79,7 +79,7 @@
             </b-field>
           </div>
 
-          <div class="column is-8 border-left">
+          <div class="column is-8 border-left schema-panel">
             <div class="is-size-6 has-text-weight-semibold has-text-info-dark">Add Authorized Schema</div>
             <div class="columns is-marginless">
               <div class="column">
@@ -87,6 +87,7 @@
                   <b-select v-model="schemaRightToAdd.schema"
                             placeholder="Select a schema"
                             :loading="isLoading"
+                            :disabled="!isUpdateMode"
                             size="is-small"
                             expanded>
                     <option v-for="schema in authorizableDbSchemas" :key="schema.name" :value="schema">
@@ -101,13 +102,16 @@
                     <b-switch v-model="schemaRightToAdd.yn_deployment_granted"
                               true-value="Y"
                               false-value="N"
+                              :disabled="!isUpdateMode"
                               size="is-small"/>
                   </b-tooltip>
                 </b-field>
               </div>
               <div class="column">
                 <b-field label="Info">
-                  <b-input v-model="schemaRightToAdd.info" size="is-small"></b-input>
+                  <b-input v-model="schemaRightToAdd.info"
+                           :disabled="!isUpdateMode"
+                           size="is-small"></b-input>
                 </b-field>
               </div>
               <div class="column is-2">
@@ -117,7 +121,7 @@
                   </template>
                   <b-button type="is-info is-light"
                             @click="onAddSchemaRight"
-                            :disabled="this.schemaRightToAdd.schema === null"
+                            :disabled="!isUpdateMode || this.schemaRightToAdd.schema === null"
                             size="is-small">
                     Add
                   </b-button>
@@ -141,22 +145,29 @@
                     <b-switch v-model="schemaRight.yn_deployment_granted"
                               true-value="Y"
                               false-value="N"
+                              :disabled="!isUpdateMode"
                               size="is-small"/>
                   </b-tooltip>
                 </div>
                 <div class="column">
                   <b-tooltip :label="schemaRight.info">
-                    <b-input v-model="schemaRight.info" size="is-small"></b-input>
+                    <b-input v-model="schemaRight.info"
+                             :disabled="!isUpdateMode"
+                             size="is-small"></b-input>
                   </b-tooltip>
                 </div>
                 <div class="column is-2">
                   <b-button type="is-info is-light"
                             @click="onRemoveSchemaRight(index)"
+                            :disabled="!isUpdateMode"
                             size="is-small">
                     Remove
                   </b-button>
                 </div>
               </div>
+            </div>
+            <div v-if="!isUpdateMode" class="schema-assignment-note">
+              <strong>Please note:</strong> Schema assignment is only available when updating an existing user.
             </div>
           </div>
         </div>
@@ -301,6 +312,9 @@ export default {
       }
     },
     onAddSchemaRight() {
+      if (!this.isUpdateMode) {
+        return;
+      }
       this.user.schema_rights.push(this.schemaRightToAdd);
       this.user.schema_rights.sort((a, b) => (
         a.schema.name.localeCompare(b.schema.name, undefined, { numeric: true, sensitivity: 'base' })
@@ -312,6 +326,9 @@ export default {
       this.schemaRightToAdd = this.initialSchemaRight();
     },
     onRemoveSchemaRight(index) {
+      if (!this.isUpdateMode) {
+        return;
+      }
       this.authorizableDbSchemas.push(this.user.schema_rights[index].schema);
       this.authorizableDbSchemas.sort((a, b) => (
         a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
@@ -354,6 +371,10 @@ export default {
   .border-left {
     border-left: 1px solid lightgray;
   }
+  .schema-panel {
+    display: flex;
+    flex-direction: column;
+  }
   .schema-rights-list {
     overflow-y: auto;
     max-height: 50vh;
@@ -366,5 +387,11 @@ export default {
         background-color: #fafafa;
       }
     }
+  }
+  .schema-assignment-note {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    color: #000;
+    font-size: 0.875rem;
   }
 </style>

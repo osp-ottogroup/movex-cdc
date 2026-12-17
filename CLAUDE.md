@@ -14,8 +14,8 @@ used for fast CI). Almost every DB-touching code path has both variants — see 
 
 ## Runtime prerequisites
 
-- Ruby is **JRuby** (`.ruby-version`, currently `jruby-10.1.1.0`); the `ruby` directive in the Gemfile
-  is the JRuby-reported version (`4.0.0`), not MRI. Gems install to `vendor/bundle` (`.bundle/config`).
+- Ruby is **JRuby** (`.ruby-version`, currently `jruby-10.1.3.1`); the `ruby` directive in the Gemfile
+  is the JRuby-reported version (`4.0.9`), not MRI. Gems install to `vendor/bundle` (`.bundle/config`).
 - `RAILS_MAX_THREADS` must be set (except in `test`) and must exceed
   `INITIAL_WORKER_THREADS + THREADS_FOR_API_REQUESTS + 10`; startup raises otherwise. It also sizes the
   AR connection pool (`config/database.yml`).
